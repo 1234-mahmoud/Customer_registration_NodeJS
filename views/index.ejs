@@ -61,17 +61,19 @@
       <td><%= e.age %></td>
       <td><%= moment(e.updatedAt).fromNow()%></td>
       <td>
-        <a class="btn btn-primary btn-sm" href="/user/<%= e._id %>">
+        <a class="btn btn-primary btn-sm" href="/view/<%= e._id %>">
           <i class="bi bi-eye"></i>
         </a>
 
-        <a class="btn btn-primary btn-sm" href="/user/edit.html">
+        <a class="btn btn-primary btn-sm" href="/edit/<%= e._id %>">
           <i class="bi bi-pencil"></i>
         </a>
 
-        <button class="btn btn-danger btn-sm">
+        <form action="/edit/<%=e._id%>?_method=DELETE" method="post" style="display: inline;">
+          <button type="submit" class="btn btn-danger btn-sm">
           <i class="bi bi-trash"></i>
         </button>
+        </form>
       </td>
     </tr>
   <% }) %>

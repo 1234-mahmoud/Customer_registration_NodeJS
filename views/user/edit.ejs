@@ -41,11 +41,11 @@
         <nav class="px-2 mt-4 d-flex flex-wrap justify-content-between" aria-label="breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="/">Home</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Ali Hassan</li>
+            <li class="breadcrumb-item active" aria-current="page"><%= arr.firstName %> <%= arr.lastName %></li>
           </ol>
 
 
-          <p class="me-md-5"> <span class="fw-medium fs-6">Id :</span> 6487021520bcf1af6319484c</p>
+          <p class="me-md-5"> <span class="fw-medium fs-6">Id :</span> <%= arr._id %></p>
         </nav>
 
 
@@ -63,6 +63,7 @@
               type="text"
               class="form-control"
               id="inputfirstName4"
+              value="<%= arr.firstName %>"
             />
           </div>
           <div class="col-md-6">
@@ -72,6 +73,7 @@
               type="text"
               class="form-control"
               id="inputlastName4"
+              value="<%= arr.lastName %>"
             />
           </div>
 
@@ -82,6 +84,7 @@
               type="email"
               class="form-control"
               id="inputemail4"
+              value="<%= arr.email %>"
             />
           </div>
           <div class="col-md-6">
@@ -91,6 +94,7 @@
               type="number"
               class="form-control"
               id="inputtele4"
+              value="<%= arr.phoneNumber %>"
             />
           </div>
 
@@ -102,6 +106,7 @@
                 type="number"
                 class="form-control"
                 id="inputage4"
+                value="<%= arr.age %>"
               />
             </div>
           </div>
@@ -111,9 +116,8 @@
               <label for="inputCountry" class="form-label">Country:</label>
               <select id="inputCountry" class="form-select">
                 <option selected hidden disabled>Choose here ...</option>
-
-                <option>Morocco</option>
-                <option>Egypt</option>
+                <option <%= arr.country === "Morocco" ? "selected" : "" %>>Morocco</option>
+                <option <%= arr.country === "Egypt" ? "selected" : "" %>>Egypt</option>
               </select>
             </div>
           </div>
@@ -123,8 +127,8 @@
               <label for="inputGender" class="form-label">Gender:</label>
               <select id="inputGender" class="form-select">
                 <option selected hidden disabled>Choose here ...</option>
-                <option>Male</option>
-                <option>Female</option>
+                <option <%= arr.gender === "Male" ? "selected" : "" %>>Male</option>
+                <option <%= arr.gender === "Female" ? "selected" : "" %>>Female</option>
               </select>
             </div>
           </div>
@@ -175,9 +179,12 @@
               >
                 Close
               </button>
-              <button type="button" class="btn btn-danger">
-                Delete
-              </button>
+              <form action="/edit/<%= arr._id %>?_method=DELETE" method="post">
+                <button type="submit" class="btn btn-danger">
+                  Delete
+                </button>
+              </form>
+              
             </div>
           </div>
         </div>

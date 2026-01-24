@@ -1,77 +1,88 @@
 const express = require("express");
-const mongoose = require("mongoose");
-const CustomerData = require("./models/customerSchema");
-var moment = require("moment");
 const app = express();
 const port = 3000;
+const mongoose = require("mongoose");
 app.use(express.urlencoded({ extended: true }));
+const User = require("./models/customerSchema");
 app.set("view engine", "ejs");
 app.use(express.static("public"));
-app.use(express.urlencoded({ extended: true }));
+var moment = require("moment");
+var methodOverride = require("method-override");
+app.use(methodOverride("_method"));
+
+// GET Requst  --> //retriving data from database
+app.get("/", (req, res) => {
+  // result ==> array of objects
+  console.log("--------------------------------------------");
+  User.find()//--> return arr of objects so you shoud use loop func to able to show the data
+    .then((result) => {
+      res.render("index", { arr: result, moment: moment });
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+});
 
 app.get("/user/add.html", (req, res) => {
   res.render("user/add");
 });
 
-app.get("/user/view.html", (req, res) => {
-  res.render("user/view");
-});
-
-app.get("/user/edit.html", (req, res) => {
-  res.render("user/edit");
-});
-
-mongoose
-  .connect(
-    "mongodb+srv://Mahmoud:123@cluster0.ncnppey.mongodb.net/?appName=Cluster0",
-  )
-  .then(() => {
-    app.listen(port, () => {
-      console.log(`Listining to port ${port}`);
-    });
+app.get("/edit/:id", (req, res) => {
+  User.findById(req.params.id)//--> return only one object so you can access object props without any loop func
+  .then((result) => {
+    res.render("user/edit", { arr: result, moment: moment });
   })
   .catch((err) => {
     console.log(err);
   });
 
-//retriving data from database
-app.get("/", (req, res) => {
-  CustomerData.find() //--> return arr of objects so you shoud use loop func to able to show the data
+});
+
+app.get("/view/:id", (req, res) => {
+  // result ==> object
+  User.findById(req.params.id)
     .then((result) => {
-      res.render("index", { arr: result, moment: moment });
-      // console.log(result);
+      res.render("user/view", { arr: result, moment: moment });
     })
     .catch((err) => {
-      console.log(`error ocured when data retrived ${err}`);
+      console.log(err);
     });
 });
 
-app.get("/user/add.html", (req, res) => {
-  res.render("user/add");
-});
-
-app.get("/user/edit.html", (req, res) => {
-  res.render("user/edit");
-});
-
-//for viewing each user data
-app.get("/user/:id", (req, res) => {
-  CustomerData.findById(req.params.id) //--> return only one object so you can access object props without any loop func
-    .then((result) => {
-      res.render("user/view", { arr: result,moment:moment });
-      // console.log(result);
-    })
-    .catch((err) => {
-      console.log(`error ocured when data retrived ${err}`);
-    });
-});
-
-//sending data / save date to database
+// POST Requst --> //sending data / save date to database
 app.post("/user/add.html", (req, res) => {
-  const customerReqistered = new CustomerData(req.body);
-  console.log(req.body);
-  customerReqistered
+  const user = new User(req.body);
+  user
     .save()
-    .then(() => res.redirect("/"))
-    .catch((err) => console.log(`connection error ${err}`));
+    .then(() => {
+      res.redirect("/");
+    })
+    .catch((err) => {
+      console.log(err);
+    });
 });
+
+// DELETE Request --> //Delete data from database
+app.delete("/edit/:id", (req, res) => {
+  User.deleteOne({_id: req.params.id})
+    .then((result) => {
+      res.redirect("/");
+      console.log(result)
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+});
+
+mongoose
+  .connect(
+    "mongodb+srv://Mahmoud:123@cluster0.ncnppey.mongodb.net/?appName=Cluster0"
+  )
+  .then(() => {
+    app.listen(port, () => {
+      console.log(`http://localhost:${port}/`);
+    });
+  })
+  .catch((err) => {
+    console.log(err);
+  });
